@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alireza foroutan</title>
     <link rel="stylesheet" href="stylesheet/master.css">
+    <link rel="stylesheet" href="stylesheet/responsive.css">
 </head>
 <body>
     <main>
         <video src="video/7btrrd.mp4" muted loop autoplay></video>
         <div class="main">
             <div class="header">
+                <button class="side-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar"><span></span></button>
                 <div>
                     <span></span><span></span><span></span>
                 </div>
@@ -32,7 +34,7 @@
                 </div>
             </div>
             <div class="content">
-                <div class="side">
+                <div class="side" id="sidebar">
                     <ul>
                         <li>Apps 
                             <ul>
@@ -136,5 +138,22 @@
             </div>
         </div>
     </main>
+    <script>
+        (function () {
+            var win = document.querySelector('.main');
+            var btn = document.querySelector('.side-toggle');
+            function setOpen(open) {
+                win.classList.toggle('side-open', open);
+                btn.setAttribute('aria-expanded', open);
+            }
+            btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!win.classList.contains('side-open')); });
+            document.addEventListener('click', function (e) {
+                if (win.classList.contains('side-open') && !e.target.closest('.side')) setOpen(false);
+            });
+            document.querySelectorAll('.side a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+            window.addEventListener('resize', function () { if (window.innerWidth > 992) setOpen(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+        })();
+    </script>
 </body>
 </html>

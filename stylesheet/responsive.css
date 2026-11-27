@@ -1,0 +1,278 @@
+/* =========================================================
+   responsive.css
+   Loaded AFTER master.css. The desktop design (window of
+   1250 x 860 over the video) is untouched; these rules only
+   adapt it to smaller / shorter screens.
+   ========================================================= */
+
+/* sidebar toggle: hidden on desktop */
+.side-toggle {
+    display: none;
+    width: 34px;
+    height: 34px;
+    margin: 13px 0 0 0;
+    border: 1px solid rgb(113 119 144 / 78%);
+    border-radius: 8px;
+    background: transparent;
+    color: #f9fafb;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+.side-toggle:hover { background: rgba(12 15 25 / 30%); }
+.side-toggle span,
+.side-toggle span::before,
+.side-toggle span::after {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform .3s, background .3s;
+}
+.side-toggle span { position: relative; }
+.side-toggle span::before, .side-toggle span::after { content: ''; position: absolute; left: 0; }
+.side-toggle span::before { top: -5px; }
+.side-toggle span::after  { top: 5px; }
+.side-toggle[aria-expanded="true"] span { background: transparent; }
+.side-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.side-toggle[aria-expanded="true"] span::after  { top: 0; transform: rotate(-45deg); }
+
+/* ---------- Short screens (laptops): let the page scroll instead of clipping the window ---------- */
+@media (max-height: 940px) {
+    main {
+        height: auto;
+        min-height: 100vh;
+
+        >video { position: fixed; width: 100%; height: 100%; }
+
+        .main { height: auto; min-height: 860px; }
+    }
+}
+
+/* ---------- Window becomes fluid ---------- */
+@media (max-width: 1300px) {
+    main {
+        height: auto;
+        min-height: 100vh;
+
+        >video { position: fixed; width: 100%; height: 100%; }
+
+        .main {
+            width: calc(100% - 32px);
+            max-width: 1250px;
+            height: auto;
+            min-height: 860px;
+            margin: 16px auto;
+
+            .header >div {
+                &:nth-of-type(2) { width: auto; flex: 1 1 auto; min-width: 0; }
+                &:nth-of-type(3) { width: auto; flex: 0 1 335px; }
+            }
+
+            .content .main-content .content-wrapper >div {
+                /* banner */
+                &:nth-of-type(1) >div { width: auto; flex: 1 1 auto; max-width: 350px; }
+
+                /* installed apps: fluid columns instead of fixed pixel offsets */
+                &:nth-of-type(2) >ul >li {
+                    >div {
+                        &:nth-of-type(1) { width: auto; flex: 1 1 auto; }
+                        &:nth-of-type(2) { margin-left: 0; margin-right: 44px; flex: none; }
+                    }
+                    >span { margin-left: 0; width: 140px; flex: none; }
+                }
+
+                /* apps in your plan: responsive grid */
+                &:nth-of-type(3) >div:nth-of-type(2) {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                    gap: 16px;
+                    >div { width: auto; }
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Small laptops ---------- */
+@media (max-width: 1100px) {
+    main .main {
+        .header >div {
+            &:nth-of-type(1) { width: 200px; padding-left: 24px; }
+            &:nth-of-type(3) { flex-basis: 220px; }
+        }
+        .content .side { width: 200px; padding: 0 16px 20px; }
+        .content .main-content .content-wrapper >div:nth-of-type(3) >div:nth-of-type(2) >div >div {
+            margin-left: auto;
+            margin-right: 32px;
+        }
+        .content .main-content {
+            .main-header >ul { margin-left: 40px; }
+            .content-wrapper { padding: 20px 28px; }
+        }
+    }
+}
+
+/* ---------- Tablets: sidebar turns into a slide-in drawer ---------- */
+@media (max-width: 992px) {
+    main .main {
+        .header {
+            >.side-toggle { display: flex; order: 2; margin-right: 6px; }
+            >div {
+                &:nth-of-type(1) { order: 1; width: auto; padding: 0 12px 0 20px; height: 60px; }
+                &:nth-of-type(2) { order: 3; >ul >li >a { font-size: 14px; padding: 0 6px; } }
+                &:nth-of-type(3) { order: 4; flex-basis: 200px; }
+                &:nth-of-type(4) { order: 5; width: auto; padding: 0 20px 0 16px; gap: 14px; justify-content: flex-start; }
+            }
+        }
+
+        .content {
+            position: relative;
+            min-height: 640px;
+
+            .side {
+                position: absolute;
+                z-index: 6;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: min(280px, 82%);
+                padding: 0 22px 26px;
+                overflow-y: auto;
+                background-color: rgba(14 16 25 / 94%);
+                backdrop-filter: blur(14px);
+                box-shadow: 8px 0 30px rgba(0 0 0 / 35%);
+                transform: translateX(-105%);
+                visibility: hidden;
+                transition: transform .3s ease, visibility 0s linear .3s;
+            }
+            .main-content { transition: filter .3s; }
+        }
+
+        &.side-open .content {
+            .side {
+                transform: none;
+                visibility: visible;
+                transition: transform .3s ease, visibility 0s;
+            }
+            .main-content { filter: brightness(.55); }
+        }
+    }
+}
+
+/* ---------- Large phones ---------- */
+@media (max-width: 768px) {
+    main .main {
+        .header {
+            flex-wrap: wrap;
+            height: auto;
+
+            >div {
+                &:nth-of-type(1) { padding-left: 16px; }
+                &:nth-of-type(2) {
+                    order: 6;
+                    flex: 0 0 100%;
+                    height: 46px;
+                    border-top: 1px solid rgb(113 119 144 / 45%);
+                    overflow-x: auto;
+                    scrollbar-width: none;
+                    &::-webkit-scrollbar { display: none; }
+                }
+                &:nth-of-type(3) { flex: 1 1 120px; padding-left: 4px; }
+                &:nth-of-type(4) { padding: 0 16px 0 10px; }
+            }
+        }
+
+        .content .main-content {
+            .main-header {
+                overflow-x: auto;
+                scrollbar-width: none;
+                &::-webkit-scrollbar { display: none; }
+                >div { padding: 0 16px; flex: none; }
+                >ul { margin-left: 0; flex: none; >li >a { padding: 0 16px; } }
+            }
+            .content-wrapper {
+                padding: 16px;
+
+                >div:nth-of-type(1) {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 14px;
+                    padding: 22px 24px 16px;
+                    >div { width: 100%; max-width: none; }
+                    >img { width: 130px; margin: 0 0 0 auto; }
+                }
+            }
+        }
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 576px) {
+    main .main {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        border-radius: 12px;
+        min-height: 0;
+
+        .header {
+            >div:nth-of-type(1) {
+                padding-left: 14px;
+                >span { width: 12px; height: 12px; margin: 3px; }
+            }
+            >div:nth-of-type(4) {
+                gap: 10px;
+                >span { font-size: 22px; }
+                >span:first-of-type::after { top: 3px; left: 8px; }
+                >img { width: 30px; height: 30px; }
+            }
+        }
+
+        .content {
+            min-height: 600px;
+            .main-content .content-wrapper >div {
+                &:nth-of-type(1) { border-radius: 12px; }
+
+                /* installed apps: two-line rows */
+                &:nth-of-type(2) >ul >li {
+                    display: grid;
+                    grid-template-columns: 28px 1fr auto;
+                    grid-template-areas: "icon name open" "icon status open";
+                    column-gap: 14px;
+                    row-gap: 2px;
+                    align-items: center;
+                    padding: 12px 14px;
+
+                    >img { grid-area: icon; margin: 0; }
+                    >div {
+                        &:nth-of-type(1) { grid-area: name; width: auto; font-size: 16px; }
+                        &:nth-of-type(2) { grid-area: open; margin: 0 40px 0 0; padding: 6px 18px; font-size: 15px; width: fit-content; }
+                    }
+                    >span {
+                        grid-area: status;
+                        width: auto;
+                        padding-left: 14px;
+                        font-size: 13px;
+                        &::after { left: 0; top: 5px; }
+                    }
+                }
+
+                /* cards: single column */
+                &:nth-of-type(3) >div:nth-of-type(2) { grid-template-columns: 1fr; }
+                &:nth-of-type(3) >div:nth-of-type(2) >div >div { margin-left: auto; margin-right: 32px; }
+            }
+        }
+    }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+    main .main .header >div:nth-of-type(4) >span:nth-of-type(2) { display: none; }
+}
+
+/* touch devices: no sticky hover zoom on cards */
+@media (hover: none) {
+    main .main .content .main-content .content-wrapper >div:nth-of-type(3) >div:nth-of-type(2) >div:hover { transform: none; }
+}
